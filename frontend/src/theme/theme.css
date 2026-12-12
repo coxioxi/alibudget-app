@@ -1,0 +1,48 @@
+/*
+ * Color tokens. The values here are the Light scheme; ThemeContext writes
+ * the chosen scheme's values onto <html> (inline), which overrides them.
+ * Styles use only these tokens, so changing a scheme recolors every page.
+ *
+ * The soft and hover tokens are mixed from the base colors, so they follow
+ * any scheme or custom accent without being set separately.
+ */
+:root {
+    --sidebar-width: 240px;
+
+    --color-page: #f3f4f6;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f9fafb;
+    --color-surface-muted: #f3f4f6;
+    --color-border: #e5e7eb;
+    --color-border-strong: #d1d5db;
+    --color-text: #111827;
+    --color-text-secondary: #374151;
+    --color-text-muted: #6b7280;
+    --color-accent: #2563eb;
+    --color-on-accent: #ffffff;
+    --color-danger: #dc2626;
+    --color-danger-strong: #b91c1c;
+    --color-success: #15803d;
+
+    --color-accent-hover: color-mix(in oklab, var(--color-accent) 82%, black);
+    --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    --color-danger-soft: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
+    --color-danger-soft-strong: color-mix(in srgb, var(--color-danger) 16%, var(--color-surface));
+    --color-success-soft: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+
+    color-scheme: light;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--color-page);
+    color: var(--color-text);
+}
+
+/* A scheme change fades instead of flashing. Only colors animate. */
+body,
+body *:not(svg *) {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}

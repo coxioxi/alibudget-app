@@ -1,0 +1,84 @@
+/* The budget window's filter, hint and collapsible sections. The window,
+   header and lists come from shared/details-window.css. */
+
+.budget-filter {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--color-surface-muted);
+}
+
+.budget-filter-option {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.budget-filter-option:hover {
+    color: var(--color-text);
+}
+
+.budget-filter-option.selected {
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+    color: var(--color-text);
+}
+
+.budget-filter-option:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.budget-hint {
+    margin: -6px 0 18px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.budget-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.budget-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.budget-section-header:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.budget-section-count {
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.budget-section-chevron {
+    color: var(--color-text-muted);
+    transition: transform 150ms ease;
+}
+
+.budget-section-chevron.expanded {
+    transform: rotate(180deg);
+}

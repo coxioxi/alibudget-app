@@ -1,0 +1,125 @@
+/* One budget row. --category-color is the budget's category color (grey for
+   the general budget). The three-dots menu comes from ExpenseItem.css. */
+.budget-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.budget-item:last-child {
+    border-bottom: none;
+}
+
+.budget-item.inactive .budget-item-main {
+    opacity: 0.5;
+}
+
+.budget-item-active {
+    display: flex;
+    flex-shrink: 0;
+    padding-top: 2px;
+    cursor: pointer;
+}
+
+.budget-item-active input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+.budget-item-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.budget-item-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.budget-item-swatch {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--category-color, #9ca3af) 60%, var(--color-surface));
+}
+
+.budget-item-name {
+    color: var(--color-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.budget-item-note {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ---- Meter: how much of the limit is used ---------------------------- */
+
+.budget-item-meter {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+}
+
+/* Its color is set inline by getMeterColor(): green, warming through amber
+   to red as spending nears the limit. */
+.budget-item-meter-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.budget-item-figures {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-item-figures strong {
+    color: var(--color-text);
+}
+
+.budget-item-left {
+    color: var(--color-text-muted);
+}
+
+.budget-item-alert {
+    color: var(--color-danger-strong);
+    font-weight: 600;
+}
+
+.budget-item-period {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+/* The Active checkbox in the budget form: normal size, not full width. */
+.expense-form .budget-form-checkbox {
+    justify-self: start;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-accent);
+}

@@ -1,0 +1,14 @@
+/* The "+ Add Category" option in the expense form's category dropdown. */
+
+/* Native <option>s only honor colors and font settings; padding, borders,
+   radius and cursor are ignored by browsers. */
+.expense-form option.expense-form-add-category-option {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+}
+
+.expense-form option.expense-form-add-category-option:hover,
+.expense-form option.expense-form-add-category-option:checked {
+    background: var(--color-accent-hover);
+}

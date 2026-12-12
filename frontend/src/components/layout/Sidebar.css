@@ -1,0 +1,164 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: var(--sidebar-width);
+    box-sizing: border-box;
+    padding: 16px 12px;
+    overflow: hidden;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: width 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0 14px 4px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Collapsed: too narrow for a row, so the button goes above the avatar. */
+.sidebar.collapsed .sidebar-header {
+    flex-direction: column-reverse;
+    gap: 14px;
+    padding-left: 0;
+}
+
+/* Just the arrow: no border or background. */
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+    color: var(--color-text);
+}
+
+.sidebar-user {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.sidebar-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+}
+
+.sidebar-user-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sidebar-user-label {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.sidebar-user-email {
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Settings and Sign out sit at the bottom. */
+.sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.sidebar-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sidebar-action:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+}
+
+.sidebar-action.sign-out:hover {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-strong);
+}
+
+.sidebar-toggle:focus-visible,
+.sidebar-action:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.sidebar-action-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Collapsed: only the avatar and icons; the text is hidden. */
+.sidebar.collapsed .sidebar-user {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.sidebar.collapsed .sidebar-user-text,
+.sidebar.collapsed .sidebar-action-label {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-action {
+    justify-content: center;
+    padding-inline: 0;
+}

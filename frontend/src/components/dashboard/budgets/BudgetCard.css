@@ -1,0 +1,94 @@
+/* Look comes from shared/summary-card.css; this places the card under the
+   income card (beside the spending chart) and lays out its budget rows. */
+.budget-card {
+    position: fixed;
+    top: 290px;
+    left: calc(var(--sidebar-width) + 390px);
+    z-index: 1;
+
+    height: 470px;
+}
+
+.budget-card-over-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--color-danger-soft);
+    color: var(--color-danger-strong);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.budget-card-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.budget-card-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.budget-card-row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.budget-card-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.budget-card-amounts {
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.budget-card-meter {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-surface-muted);
+}
+
+/* Its color is set inline by getMeterColor(): green, warming through amber
+   to red as spending nears the limit. */
+.budget-card-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.budget-card-alert {
+    color: var(--color-danger-strong);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.budget-card-message {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    text-align: center;
+}

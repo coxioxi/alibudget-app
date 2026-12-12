@@ -1,0 +1,244 @@
+.expense-details-divider {
+    height: 1px;
+    flex-shrink: 0;
+    background: var(--color-border);
+}
+
+.expense-details-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 28px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.expense-details-tab {
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.expense-details-tab:hover {
+    color: var(--color-text);
+}
+
+.expense-details-tab.active {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.expense-back-button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.expense-back-button:hover {
+    background: var(--color-surface-muted);
+}
+
+.expense-back-button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.expense-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* --category-color is set per section from the category's saved color. */
+/* No overflow: hidden here, so action menus aren't clipped; the children
+   round their own corners to match the section's border radius instead. */
+.expense-category-section {
+    border: 1px solid color-mix(in srgb, var(--category-color, #9ca3af) 35%, var(--color-border));
+    border-left: 4px solid var(--category-color, #9ca3af);
+    border-radius: 10px;
+}
+
+.expense-category-header-row {
+    display: flex;
+    align-items: center;
+    padding-right: 8px;
+    border-radius: 6px 9px 0 0 / 9px 9px 0 0;
+    background: color-mix(in srgb, var(--category-color, #9ca3af) 7%, var(--color-surface));
+}
+
+.expense-category-header-row:last-child {
+    border-radius: 6px 9px 9px 6px / 9px;
+}
+
+.expense-category-header-row:hover {
+    background: color-mix(in srgb, var(--category-color, #9ca3af) 14%, var(--color-surface));
+}
+
+/* Same width as the three-dots button (.expense-item-menu-button). */
+.expense-category-actions-spacer {
+    flex-shrink: 0;
+    width: 34px;
+}
+
+.expense-category-actions .expense-item-menu {
+    top: 0;
+}
+
+/* Drag handle: the only place a category drag can start. */
+.expense-category-drag-handle {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 40px;
+    margin-left: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: grab;
+    /* Lets touch drags start here instead of scrolling the window. */
+    touch-action: none;
+}
+
+.expense-category-drag-handle:hover {
+    background: color-mix(in srgb, var(--category-color, #9ca3af) 18%, var(--color-surface));
+    color: var(--color-text-secondary);
+}
+
+.expense-category-drag-handle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.expense-category-drag-handle + .expense-category-header {
+    padding-left: 6px;
+}
+
+/* The dragged section stays in the list as a dashed placeholder that moves
+   to where it will land, which is the drop indicator. */
+.expense-category-section.dragging {
+    outline: 2px dashed var(--color-accent);
+    outline-offset: 2px;
+}
+
+.expense-category-section.dragging > * {
+    opacity: 0.35;
+}
+
+/* What follows the pointer while dragging. */
+.expense-category-drag-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    border: 1px solid color-mix(in srgb, var(--category-color, #9ca3af) 35%, var(--color-border));
+    border-left: 4px solid var(--category-color, #9ca3af);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--category-color, #9ca3af) 7%, var(--color-surface));
+    box-shadow: 0 10px 25px rgb(0 0 0 / 18%);
+    color: var(--color-text);
+    font-weight: 500;
+    cursor: grabbing;
+}
+
+.expense-category-drag-preview .expense-category-drag-handle {
+    margin-left: 0;
+    color: var(--color-text-secondary);
+    cursor: grabbing;
+}
+
+.expense-category-header {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.expense-category-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.expense-category-color {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--category-color, #9ca3af);
+}
+
+/* Right side of a category header: its total, then the chevron. */
+.expense-category-summary {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.expense-category-total {
+    color: var(--color-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.expense-category-chevron {
+    color: var(--color-text-muted);
+    transition: transform 150ms ease;
+}
+
+.expense-category-chevron.expanded {
+    transform: rotate(180deg);
+}
+
+.expense-category-items {
+    min-height: 48px;
+    padding: 12px 16px;
+    border-top: 1px solid color-mix(in srgb, var(--category-color, #9ca3af) 25%, var(--color-border));
+    border-radius: 0 0 9px 6px / 0 0 9px 9px;
+    background: var(--color-surface);
+}
+
+@media (max-width: 600px) {
+    .expense-details-tabs {
+        gap: 0;
+        padding: 8px 12px 0;
+    }
+
+    .expense-details-tab {
+        flex: 1;
+        padding: 12px 5px;
+        font-size: 0.8rem;
+    }
+}

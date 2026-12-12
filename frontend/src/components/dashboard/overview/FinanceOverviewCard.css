@@ -1,0 +1,227 @@
+/* Look comes from shared/summary-card.css; this makes the card fill the
+   space right of the other cards and lays out the graph. */
+.finance-overview-card {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    bottom: 20px;
+    left: calc(var(--sidebar-width) + 760px);
+    z-index: 1;
+
+    width: auto;
+    height: auto;
+    min-width: 420px;
+
+    /* Not clickable, unlike the other summary cards. */
+    cursor: default;
+}
+
+.finance-overview-card:hover {
+    border-color: var(--color-border);
+    box-shadow: none;
+}
+
+.finance-overview-card:active {
+    transform: none;
+}
+
+.finance-overview-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 14px;
+}
+
+.finance-overview-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* The range select keeps the summary card's look (see .summary-card-header). */
+.finance-overview-header select {
+    margin-left: auto;
+    max-width: 120px;
+    padding: 7px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface-subtle);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ---- Legend checkboxes ------------------------------------------------ */
+
+.finance-overview-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+}
+
+.finance-overview-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.finance-overview-toggle input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.finance-overview-swatch {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+/* The budget is a line, so its key is a short line. */
+.finance-overview-swatch.line {
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* ---- Totals ----------------------------------------------------------- */
+
+.finance-overview-totals {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 32px;
+    margin: 0 0 12px;
+}
+
+.finance-overview-totals dt {
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.finance-overview-totals dd {
+    margin: 2px 0 0;
+    color: var(--color-text);
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.finance-overview-totals dd.positive {
+    color: var(--color-success);
+}
+
+.finance-overview-totals dd.negative {
+    color: var(--color-danger-strong);
+}
+
+.finance-overview-range {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+/* ---- Chart ------------------------------------------------------------ */
+
+.finance-overview-chart {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+.finance-overview-chart svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.finance-overview-grid {
+    stroke: var(--color-surface-muted);
+    stroke-width: 1;
+}
+
+.finance-overview-baseline {
+    stroke: var(--color-border-strong);
+    stroke-width: 1;
+}
+
+.finance-overview-axis {
+    fill: var(--color-text-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.finance-overview-hover {
+    fill: var(--color-surface-muted);
+}
+
+.finance-overview-budget {
+    fill: none;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.finance-overview-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.finance-overview-tooltip {
+    position: absolute;
+    top: 8px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.finance-overview-tooltip strong {
+    color: var(--color-text);
+}
+
+.finance-overview-tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.finance-overview-tooltip-value {
+    margin-left: auto;
+    padding-left: 16px;
+    color: var(--color-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.finance-overview-tooltip-note {
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top: 1px solid var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: 12px;
+}

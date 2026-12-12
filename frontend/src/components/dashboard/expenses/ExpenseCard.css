@@ -1,0 +1,12 @@
+/* Look comes from shared/summary-card.css; this places the card and gives
+   the total expenses' red. */
+.expense-card {
+    position: fixed;
+    top: 20px;
+    left: calc(var(--sidebar-width) + 20px);
+    z-index: 1;
+}
+
+.expense-card .summary-card-total p {
+    color: var(--color-danger);
+}

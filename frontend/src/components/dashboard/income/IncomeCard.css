@@ -1,0 +1,13 @@
+/* Look comes from shared/summary-card.css; this places the card to the
+   right of the expense card (20px + 350px + a 20px gap) and gives the total
+   income's green. */
+.income-card {
+    position: fixed;
+    top: 20px;
+    left: calc(var(--sidebar-width) + 390px);
+    z-index: 1;
+}
+
+.income-card .summary-card-total p {
+    color: var(--color-success);
+}
